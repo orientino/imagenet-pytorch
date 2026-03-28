@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH -J i1k
+#SBATCH -J train
 #SBATCH --qos=default
 #SBATCH --mem=32G
 #SBATCH --nodes=1
@@ -10,11 +10,12 @@
 #SBATCH --time=1-00:00:00
 #SBATCH --output=%x-%j.out
 
+DATA=i1k
+
 SEED=42
 WD=0
 BS=256
 EP=10
-DATA=i1k
 ACC_STEPS=1
 LR=1e-3
 MOM=0.9
@@ -37,5 +38,5 @@ python train.py \
     --dir_output $DIR_OUTPUT \
     --run_name $NAME \
     --n_workers 8 \
-    --log_interval 100 \
-    --eval_interval 1000
+    --log_interval 1 \
+    --eval_interval 100

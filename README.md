@@ -1,6 +1,6 @@
 # imagenet-pytorch
 
-Minimal training script for training a modern ViT on ImageNet1K and ImageNet21K. 
+Minimal script for training a modern ViT on ImageNet1K and ImageNet21K on one single GPU, for example A100 40GB.
 
 ### Install
 
@@ -19,14 +19,11 @@ huggingface-cli download timm/imagenet-1k-wds --repo-type dataset --local-dir $P
 huggingface-cli download timm/imagenet-w21-wds --repo-type dataset --local-dir $PATH_DATADIR
 ```
 
-### Run
+### Training
 
-Request a GPU node and run the code.
+Request a GPU node and run.
 
 ```bash
-chmod +x run_i1k.sh
-chmod +x run_i21k.sh
-
-./run_i1k.sh
-./run_i21k.sh
+chmod +x run.sh
+./run.sh
 ```
